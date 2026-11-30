@@ -145,6 +145,28 @@ const MENUS = {
       { kind: "drink", name: "two original mixed drinks", desc: "with or without alcohol" }
     ]
   },
+  "S10": {
+    dek: "two island cultures · taíno and filipino",
+    intro: [
+      "moved from monday dec 7 to tuesday dec 8. if you said yes or maybe to dec 7, your answer carries over.",
+      "drinks and empanadas at 9 pm, dinner at 9:30.",
+      "two islands, colonized by the same empire and handed to the same new one in the same treaty, signed december 10, 1898. jazz cooks from puerto rico, ellie cooks from the philippines, and between us we kept finding the same plants: taro, plantain, achiote, moringa, rice. in one kitchen moringa is food, in the other it’s the tea you drink when you’re sick.",
+      "this dinner is about that line between food and medicine, and about the healers whose knowledge went underground and maybe into the pot.",
+      "— jazz and ellie"
+    ],
+    items: [
+      { name: "pastelitos", sub: "jazz", lines: ["small fried hand pies, filled with picadillo or shredded chicken in a creole-style sauce."] },
+      { name: "ilocos empanada", sub: "ellie", lines: ["rice flour and achiote crust, longganisa, green papaya, mung bean sprouts and an egg, cut into fours at the table."] },
+      { name: "on the table", lines: ["dipping sauces from both islands."] },
+      { name: "sancocho de res", sub: "jazz", lines: ["root vegetable stew with beef: yautía lila and blanca, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
+      { name: "pesto pancit bihon", sub: "ellie", lines: ["rice noodles and vegetables with a malunggay-casuy (moringa cashew) pesto."] },
+      { name: "nasi", alt: "steamed white rice" },
+      { name: "sampelot", sub: "ellie", lines: ["warm dessert soup with taro, yam, jackfruit, tapioca, chewy rice balls and saba."] },
+      { kind: "drink", name: "moringa tea", desc: "in little glasses" },
+      { kind: "drink", name: "oregano and sage tea", desc: "abuela tea, for when you’re sick" },
+      { kind: "drink", name: "the bar, by mel", desc: "cocktails, wine and red horse. mel is a bartender extraordinaire at state park, former bev director at tanám." }
+    ]
+  },
   "S11": {
     dek: "with aly lopez of open hearth gatherings",
     intro: [
@@ -466,6 +488,7 @@ function renderNights(failed) {
     setNightStatus(row, s.status);
     setRowChoice(row, rsvps[s.id]);
     if (s.past) $$('[data-rsvp], [data-action="save-note"], [data-bind="note"]', row).forEach((el) => { el.disabled = true; });
+    else if (isFullFor(s, rsvps[s.id])) $$('[data-rsvp="yes"]', row).forEach((el) => { el.disabled = true; });
     list.append(row);
   });
 }
@@ -475,8 +498,12 @@ function setNightStatus(row, status) {
   b.dataset.status = status;
   b.textContent = STATUS_LABEL[status] || status;
 }
-const payText = (s) =>
-  `to hold your seat, send any amount by venmo or cash app with "${s.month} ${s.day} ${firstName(app.guest && app.guest.name)}" in the note, or reply to your reminder email to say you're coming. contributions are welcome and never required; $0 holds a seat the same as any amount.`;
+// a night is full for this guest when the sheet says so (or no seats are left) and they don't already have a yes in
+const isFullFor = (s, mine) => !!s && !s.past && mine !== "yes" && s.status !== "confirmed" &&
+  (s.status === "full" || (s.spotsLeft != null && s.spotsLeft <= 0));
+const payText = (s) => isFullFor(s, app.guest && app.guest.rsvps && app.guest.rsvps[s.id])
+  ? "this night is full. mark maybe and we'll write to you if a seat opens."
+  : `to hold your seat, send any amount by venmo or cash app with "${s.month} ${s.day} ${firstName(app.guest && app.guest.name)}" in the note, or reply to your reminder email to say you're coming. contributions are welcome and never required; $0 holds a seat the same as any amount.`;
 function setRowChoice(row, value) {
   row.dataset.choice = value || "";
   $$("[data-rsvp]", row).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rsvp === value)));
@@ -521,6 +548,8 @@ document.addEventListener("click", async (e) => {
     const s = $('[data-part="save-status"]', u);
     if (s) s.textContent = msg;
   });
+  const sess = app.sessions.find((x) => x.id === id);
+  if (value === "yes" && isFullFor(sess, prev)) { set("error", "this night is full. mark maybe and we'll write to you if a seat opens.", prev); return; }
   set("saving", "saving…", value);
   let res; try { res = await api.setRsvp(app.token, id, value); } catch { res = { status: "error" }; }
   if (res.status === "ok") {
@@ -534,6 +563,7 @@ document.addEventListener("click", async (e) => {
     }
     if (s) { const f = $(`#menu-foot[data-session-id="${id}"]`); if (f) f.dataset.status = s.status; }
     set("saved", "saved.", value);
+    if (s) units().forEach((u) => $$('[data-rsvp="yes"]', u).forEach((b) => { b.disabled = isFullFor(s, value); }));
   } else {
     set("error", "that didn't save. tap again?", prev);
   }
@@ -613,6 +643,7 @@ function openMenu(id) {
   $('[data-part="save-status"]', foot).textContent = "";
   $(".rsvp-opts", foot).setAttribute("aria-label", `rsvp for ${s.dow} ${s.month} ${s.day}, ${s.theme}`);
   setRowChoice(foot, (app.guest && app.guest.rsvps[id]) || null);
+  $$('[data-rsvp="yes"]', foot).forEach((b) => { b.disabled = !s.past && isFullFor(s, app.guest && app.guest.rsvps[id]); });
   const list = menuNights(); const i = list.findIndex((x) => x.id === id);
   const prev = list[i - 1], next = list[i + 1];
   const pb = $("#menu-prev"), nb = $("#menu-next");
