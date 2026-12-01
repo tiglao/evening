@@ -147,7 +147,7 @@ const MENUS = {
     ]
   },
   "S10": {
-    dek: "same plants, opposite uses",
+    dek: "a puerto rican and filipino dinner",
     intro: [
       "puerto rico and the philippines were taken by the same empire, then handed to the same new one in the same treaty, signed december 10, 1898. jazz and i knew that history going in. what we didn’t expect, once we started cooking together, was to find the same plants in both our homes: not rarities, but things our families reach for every week.",
       "sometimes the surprise was in how we use them. in jazz’s family, moringa is a tea for when you’re sick; in mine, it’s a green you drop into the soup. oregano goes the other way: boricua kitchens cook with it, and filipinos steep it.",
@@ -157,9 +157,7 @@ const MENUS = {
     ],
     items: [
       { kind: "course", name: "drinks hour" },
-      { kind: "drink", name: "cocktails", desc: "by mel, bartender at state park, formerly bev director at tanám" },
-      { kind: "drink", name: "red horse", desc: "filipino strong beer" },
-      { kind: "drink", name: "white wine", desc: "cold" },
+      { kind: "drink", name: "cocktails", desc: "being developed by mel hadap" },
       { name: "pastelitos", lines: ["small fried hand pies, picadillo or chicken in a creole-style sauce."] },
       { name: "ilocos empanada", lines: ["achiote and rice flour crust, longganisa, green papaya, mung bean sprouts and a whole egg, cut into fours at the table."] },
       { name: "for dipping", lines: ["sauces from both kitchens."] },
