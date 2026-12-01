@@ -424,6 +424,7 @@ gateForm.addEventListener("input", (e) => {
 /* ---------- nights (inline rsvp in iii.) ---------- */
 const STATUS_LABEL = {
   none: "not answered",
+  no: "can't make it",
   maybe: "maybe",
   yes: "yes · confirm to hold",
   confirmed: "seat confirmed",
@@ -492,6 +493,7 @@ function renderNights(failed) {
     $('[data-bind="note-a11y"]', row).setAttribute("for", noteInput.id);
     $('[data-bind="note-label"]', row).textContent = note ? "your note" : "add a note";
     if (s.address) $('[data-bind="where"]', row).textContent = s.address;
+    if (s.status === "none" && rsvps[s.id] === "no") s.status = "no";
     setNightStatus(row, s.status);
     setRowChoice(row, rsvps[s.id]);
     if (s.past) $$('[data-rsvp], [data-action="save-note"], [data-bind="note"]', row).forEach((el) => { el.disabled = true; });
@@ -564,7 +566,7 @@ document.addEventListener("click", async (e) => {
     const s = app.sessions.find((x) => x.id === id);
     // a confirmed seat only changes when the sheet's VENMO changes; everything else follows the answer
     if (s && !["confirmed", "cancelled", "full", "past"].includes(s.status)) {
-      s.status = value === "yes" ? "yes" : value === "maybe" ? "maybe" : "none";
+      s.status = value === "yes" ? "yes" : value === "maybe" ? "maybe" : "no";
       const row = $(`.night[data-session-id="${id}"]`);
       if (row) setNightStatus(row, s.status);
     }

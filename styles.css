@@ -315,6 +315,8 @@ body[data-entry="returning"] .reread { display: block; }
 .badge::before { font-size: 11px; line-height: 1; }
 .badge[data-status="none"] { border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
 .badge[data-status="none"]::before { content: "–"; }
+.badge[data-status="no"] { border-style: dashed; border-color: var(--ink-3); color: var(--ink-2); }
+.badge[data-status="no"]::before { content: "×"; }
 .badge[data-status="maybe"]::before { content: "○"; }
 .badge[data-status="yes"] { background: var(--hi); }
 .badge[data-status="yes"]::before { content: "◐"; }
