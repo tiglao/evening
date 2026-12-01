@@ -155,15 +155,15 @@ const MENUS = {
       "— jazz and ellie"
     ],
     items: [
-      { name: "pastelitos", sub: "jazz", lines: ["small fried hand pies, filled with picadillo or shredded chicken in a creole-style sauce."] },
-      { name: "ilocos empanada", sub: "ellie", lines: ["rice flour and achiote crust, longganisa, green papaya, mung bean sprouts and an egg, cut into fours at the table."] },
+      { name: "pastelitos", lines: ["small fried hand pies, filled with picadillo or shredded chicken in a creole-style sauce."] },
+      { name: "ilocos empanada", lines: ["rice flour and achiote crust, longganisa, green papaya, mung bean sprouts and an egg, cut into fours at the table."] },
       { name: "on the table", lines: ["dipping sauces from both islands."] },
-      { name: "sancocho de res", sub: "jazz", lines: ["root vegetable stew with beef: yautía lila and blanca, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
-      { name: "pesto pancit bihon", sub: "ellie", lines: ["rice noodles and vegetables with a malunggay-casuy (moringa cashew) pesto."] },
+      { name: "sancocho de res", lines: ["root vegetable stew with beef: yautía lila and blanca, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
+      { name: "pesto pancit bihon", lines: ["rice noodles and vegetables with a malunggay-casuy (moringa cashew) pesto."] },
       { name: "nasi", alt: "steamed white rice" },
-      { name: "sampelot", sub: "ellie", lines: ["warm dessert soup with taro, yam, jackfruit, tapioca, chewy rice balls and saba."] },
-      { kind: "drink", name: "moringa tea", desc: "jazz, in little glasses" },
-      { kind: "drink", name: "oregano and sage tea", desc: "jazz’s abuela tea, for when you’re sick" },
+      { name: "sampelot", lines: ["warm dessert soup with taro, yam, jackfruit, tapioca, chewy rice balls and saba."] },
+      { kind: "drink", name: "moringa tea", desc: "in little glasses" },
+      { kind: "drink", name: "oregano and sage tea", desc: "abuela tea, for when you’re sick" },
       { kind: "drink", name: "the bar, by mel", desc: "cocktails, wine and red horse. mel is a bartender extraordinaire at state park, former bev director at tanám." }
     ]
   },
