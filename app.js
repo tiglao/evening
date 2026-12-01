@@ -162,8 +162,8 @@ const MENUS = {
       { name: "pesto pancit bihon", sub: "ellie", lines: ["rice noodles and vegetables with a malunggay-casuy (moringa cashew) pesto."] },
       { name: "nasi", alt: "steamed white rice" },
       { name: "sampelot", sub: "ellie", lines: ["warm dessert soup with taro, yam, jackfruit, tapioca, chewy rice balls and saba."] },
-      { kind: "drink", name: "moringa tea", desc: "in little glasses" },
-      { kind: "drink", name: "oregano and sage tea", desc: "abuela tea, for when you’re sick" },
+      { kind: "drink", name: "moringa tea", desc: "jazz, in little glasses" },
+      { kind: "drink", name: "oregano and sage tea", desc: "jazz’s abuela tea, for when you’re sick" },
       { kind: "drink", name: "the bar, by mel", desc: "cocktails, wine and red horse. mel is a bartender extraordinaire at state park, former bev director at tanám." }
     ]
   },
