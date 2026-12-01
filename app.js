@@ -37,7 +37,8 @@ const CONFIG = {
    Sessions tab, e.g. "S03", so a menu stays with its dinner when the date moves. an older
    "month day" key ("oct 19") still works. a night with no entry shows "menu still being written".
      {dek, intro: [paragraph, ...], items: [item, ...]}   items render in order
-     item: {name, alt, sub, lines: [..]}   dish  -> "name / alt", italic sub, plain lines
+     item: {kind:"course", name}            a small heading between courses ("dinner")
+           {name, alt, sub, lines: [..]}   dish  -> "name / alt", italic sub, plain lines
            {kind:"drink", name, desc}      drink -> "name // desc"
            {kind:"tbd"}                    a "??" slot */
 const MENUS = {
@@ -146,25 +147,31 @@ const MENUS = {
     ]
   },
   "S10": {
-    dek: "two island cultures · taíno and filipino",
+    dek: "same plants, opposite uses",
     intro: [
-      "moved from monday dec 7 to tuesday dec 8. if you said yes or maybe to dec 7, your answer carries over.",
-      "drinks and empanadas at 9 pm, dinner at 9:30.",
-      "two islands, colonized by the same empire and handed to the same new one in the same treaty, signed december 10, 1898. jazz cooks from puerto rico, ellie cooks from the philippines, and between us we kept finding the same plants: taro, plantain, achiote, moringa, rice. in one kitchen moringa is food, in the other it’s the tea you drink when you’re sick.",
-      "this dinner is about that line between food and medicine, and about the healers whose knowledge went underground and maybe into the pot.",
-      "— jazz and ellie"
+      "puerto rico and the philippines were taken by the same empire, then handed to the same new one in the same treaty, signed december 10, 1898. jazz and i knew that history going in. what we didn’t expect, once we started cooking together, was to find the same plants in both our homes: not rarities, but things our families reach for every week.",
+      "sometimes the surprise was in how we use them. in jazz’s family, moringa is a tea for when you’re sick; in mine, it’s a green you drop into the soup. oregano goes the other way: boricua kitchens cook with it, and filipinos steep it.",
+      "both archipelagos had healers who worked with plants, the behiques and the babaylan. what got written down about them was written by the people suppressing them. the rest kept going the way it always had: carved, sung, passed hand to hand, and into our grandmothers’ remedies.",
+      "tuesday night, we take these plants in both ways and ask where the line between food and medicine is, if there’s a line at all.",
+      "drinks and empanadas at 9, dinner at 9:30. jazz and i are cooking, and mel is on the bar."
     ],
     items: [
-      { name: "pastelitos", lines: ["small fried hand pies, filled with picadillo or shredded chicken in a creole-style sauce."] },
-      { name: "ilocos empanada", lines: ["rice flour and achiote crust, longganisa, green papaya, mung bean sprouts and an egg, cut into fours at the table."] },
-      { name: "on the table", lines: ["dipping sauces from both islands."] },
-      { name: "sancocho de res", lines: ["root vegetable stew with beef: yautía lila and blanca, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
-      { name: "pesto pancit bihon", lines: ["rice noodles and vegetables with a malunggay-casuy (moringa cashew) pesto."] },
+      { kind: "course", name: "drinks hour" },
+      { kind: "drink", name: "cocktails", desc: "by mel, bartender at state park, formerly bev director at tanám" },
+      { kind: "drink", name: "red horse", desc: "filipino strong beer" },
+      { kind: "drink", name: "white wine", desc: "cold" },
+      { name: "pastelitos", lines: ["small fried hand pies, picadillo or chicken in a creole-style sauce."] },
+      { name: "ilocos empanada", lines: ["achiote and rice flour crust, longganisa, green papaya, mung bean sprouts and a whole egg, cut into fours at the table."] },
+      { name: "for dipping", lines: ["sauces from both kitchens."] },
+      { kind: "course", name: "dinner" },
+      { name: "sancocho de res", lines: ["beef and root vegetable stew: yautía, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
+      { name: "pesto pancit bihon", lines: ["rice noodles and vegetables with a malunggay and cashew pesto."] },
       { name: "nasi", alt: "steamed white rice" },
-      { name: "sampelot", lines: ["warm dessert soup with taro, yam, jackfruit, tapioca, chewy rice balls and saba."] },
-      { kind: "drink", name: "moringa tea", desc: "in little glasses" },
-      { kind: "drink", name: "oregano and sage tea", desc: "abuela tea, for when you’re sick" },
-      { kind: "drink", name: "the bar, by mel", desc: "cocktails, wine and red horse. mel is a bartender extraordinaire at state park, former bev director at tanám." }
+      { kind: "course", name: "dessert" },
+      { name: "sampelot", lines: ["warm taro, yam, jackfruit, tapioca and saba, with chewy rice balls."] },
+      { kind: "course", name: "after dinner" },
+      { kind: "drink", name: "moringa tea", desc: "the way jazz’s family takes it" },
+      { kind: "drink", name: "oregano and sage tea", desc: "for when you’re sick" }
     ]
   },
   "S11": {
@@ -604,7 +611,9 @@ function renderMenuItems(list, items) {
     const kind = it.kind || "dish";
     const li = node("li", "menu-item");
     li.dataset.kind = kind;
-    if (kind === "tbd") {
+    if (kind === "course") {
+      li.append(node("p", "menu-item__course", it.name));
+    } else if (kind === "tbd") {
       li.append(node("span", "menu-item__tbd", "??"));
       li.firstChild.setAttribute("aria-hidden", "true");
       li.append(node("span", "visually-hidden", "still being worked out"));

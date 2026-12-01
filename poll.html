@@ -40,6 +40,7 @@
     .items p { margin: 2px 0 0; }
     .nm { font-weight: 600; } .alt { font-style: italic; font-weight: 400; } .sub { font-style: italic; }
     .tbd { font-family: var(--font-mono); letter-spacing: .2em; }
+    .course { font: 500 12.5px/1.3 var(--font-mono); letter-spacing: .14em; color: var(--tomato-ink); margin: 14px 0 0; }
     .hi { font-style: italic; font-size: 1.3em; margin: 0 0 12px; }
     .paid { margin: 0 0 16px; }
     .field { display: block; margin: 0 0 18px; }
@@ -142,7 +143,8 @@
       (m.intro || []).forEach((p) => $("intro").append(el("p", null, p)));
       (m.items || []).forEach((it) => {
         const li = el("li");
-        if (it.kind === "tbd") li.append(el("span", "tbd", "??"));
+        if (it.kind === "course") li.append(el("p", "course", it.name));
+        else if (it.kind === "tbd") li.append(el("span", "tbd", "??"));
         else if (it.kind === "drink") { const p = el("p", "nm", it.name); p.append(el("span", "alt", ` // ${it.desc || ""}`)); li.append(p); }
         else {
           const p = el("p", "nm", it.name);
