@@ -36,7 +36,8 @@ const CONFIG = {
    edited here by hand (the sheet doesn't hold menus). keyed by the night's SESSION ID on the
    Sessions tab, e.g. "S03", so a menu stays with its dinner when the date moves. an older
    "month day" key ("oct 19") still works. a night with no entry shows "menu still being written".
-     {dek, intro: [paragraph, ...], items: [item, ...]}   items render in order
+     {dek, intro: [paragraph, ...], items: [item, ...], notes}   items render in order;
+     notes (optional) shows under the menu as "food notes: ..." for guests deciding by what they eat
      item: {kind:"course", name}            a small heading between courses ("dinner")
            {name, alt, sub, lines: [..]}   dish  -> "name / alt", italic sub, plain lines
            {kind:"drink", name, desc}      drink -> "name // desc"
@@ -170,7 +171,8 @@ const MENUS = {
       { kind: "course", name: "after dinner" },
       { kind: "drink", name: "moringa tea", desc: "the way jazz’s family takes it" },
       { kind: "drink", name: "oregano and sage tea", desc: "for when you’re sick" }
-    ]
+    ],
+    notes: "this menu includes beef, pork, fish and cashew."
   },
   "S11": {
     dek: "with aly lopez of open hearth gatherings",
@@ -586,6 +588,8 @@ const menuNights = () => app.sessions.filter((s) => s.menu && s.status !== "canc
    a date with nothing on it lands on the mondays list. survives the gate (no reload). */
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 const slugFor = (s) => `${s.month}-${s.day}`;
+/* a night that moved keeps its old link: "old date": "new date", as "mon day" */
+const MOVED = { "dec 7": "dec 8" };
 const setHash = (h) => history.replaceState(null, "", h ? `#${h}` : location.pathname + location.search);
 function dateFromHash(h) {
   let m = h.match(/^(?:\d{4}-)?(\d{1,2})-(\d{1,2})$/);
@@ -599,6 +603,8 @@ function openFromHash() {
   if (!h || !app.guest || app.role !== "guest" || body.dataset.view !== "letter") return;
   const d = dateFromHash(h);
   if (!d) return;
+  const moved = MOVED[`${d.month} ${d.day}`];
+  if (moved) { [d.month, d.day] = moved.split(" "); setHash(`${d.month}-${d.day}`); }
   const s = app.sessions.find((x) => x.month.toLowerCase() === d.month && String(+x.day) === d.day);
   const target = s ? $(`.night[data-session-id="${s.id}"]`) : $("#mondays");
   if (s && s.menu) { openMenu(s.id); return; }
@@ -644,6 +650,7 @@ function openMenu(id) {
   (m.intro || []).forEach((p) => intro.append(node("p", null, p)));
   intro.hidden = !(m.intro && m.intro.length);
   renderMenuItems($("#menu-items"), m.items || []);
+  const notes = $("#menu-notes"); notes.textContent = m.notes ? `food notes: ${m.notes}` : ""; notes.hidden = !m.notes;
   const foot = $("#menu-foot");
   foot.dataset.sessionId = id; foot.dataset.state = "idle";
   foot.dataset.past = s.past ? "yes" : "no";
