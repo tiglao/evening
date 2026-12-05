@@ -154,32 +154,52 @@ const MENUS = {
       "sometimes the surprise was in how we use them. in jazz’s family, moringa is a tea for when you’re sick; in mine, it’s a green you drop into the soup. oregano goes the other way: boricua kitchens cook with it, and filipinos steep it.",
       "both archipelagos had healers who worked with plants, the behiques and the babaylan. what got written down about them was written by the people suppressing them. the rest kept going the way it always had: carved, sung, passed hand to hand, and into our grandmothers’ remedies.",
       "tuesday night, we take these plants in both ways and ask where the line between food and medicine is, if there’s a line at all.",
-      "drinks and empanadas at 9, dinner at 9:30. jazz and i are cooking, and mel is on the bar."
+      "drinks and empanadas at 9, dinner at 9:30. jazz and i are cooking, and melody is on the bar. drinks are included."
     ],
     items: [
       { kind: "course", name: "drinks hour" },
-      { kind: "drink", name: "cocktails", desc: "being developed by mel hadap" },
+      { kind: "drink", name: "corpse reviver no. 1", desc: "calvados, brandy, punt e mes. brandy was once sold as medicine; this one was served as a hair of the dog" },
+      { kind: "drink", name: "beer and wine", desc: "red horse and a white" },
       { name: "pastelitos", lines: ["small fried hand pies, picadillo or chicken in a creole-style sauce."] },
       { name: "ilocos empanada", lines: ["achiote and rice flour crust, longganisa, green papaya, mung bean sprouts and a whole egg, cut into fours at the table."] },
       { name: "for dipping", lines: ["sauces from both kitchens."] },
       { kind: "course", name: "dinner" },
+      { kind: "drink", name: "gin and tonic", desc: "gin, calamansi, honey ginger syrup, tonic" },
       { name: "sancocho de res", lines: ["beef and root vegetable stew: yautía, ñame, yuca, calabaza, plantain, ginger, turmeric."] },
       { name: "pesto pancit bihon", lines: ["rice noodles and vegetables with a malunggay and cashew pesto."] },
       { name: "nasi", alt: "steamed white rice" },
       { kind: "course", name: "dessert" },
-      { name: "sampelot", lines: ["warm taro, yam, jackfruit, tapioca and saba, with chewy rice balls."] },
+      { name: "sampelot", lines: ["warm coconut milk over fried taro, purple kamote, caramelized saba, jackfruit, young coconut, brown sugar cassava pearls and bilo-bilo (chewy rice dumplings)."] },
+      { kind: "drink", name: "sesame lychee martini", desc: "elderflower rose gin, sesame fat-washed vodka, lychee liqueur, dry vermouth" },
       { kind: "course", name: "after dinner" },
+      { kind: "drink", name: "warm guava tea", desc: "for digestion" },
+      { kind: "drink", name: "salabat", desc: "ginger tea" },
       { kind: "drink", name: "moringa tea", desc: "the way jazz’s family takes it" },
       { kind: "drink", name: "oregano and sage tea", desc: "for when you’re sick" }
     ],
-    notes: "this menu includes beef, pork, fish and cashew."
+    notes: "this menu includes beef, pork, fish and cashew. drinks are included."
   },
   "S11": {
-    dek: "with aly lopez of open hearth gatherings",
+    dek: "mexican and indian comfort food · with aly lopez of open hearth gatherings and disha",
     intro: [
-      "aly is still shaping this one, so the menu is coming. if you caught her día de los muertos mushroom dinner last year, you know to say yes early."
+      "aly and disha cook two kitchens into one menu: chaat with tajín, sopes with chole, pani puri with aguachile, atole with chai."
     ],
-    items: [{ kind: "tbd" }]
+    items: [
+      { kind: "course", name: "bar snacks and chaat" },
+      { kind: "drink", name: "limbu sarbat y agua de jamaica", desc: "with or without tequila" },
+      { name: "jicama and watermelon", lines: ["tajín and lime, or black salt, chaat masala and roasted cumin."] },
+      { name: "roasted peanuts", lines: ["epazote green chutney, chaat masala."] },
+      { kind: "course", name: "appetizers" },
+      { name: "chole channa sope", lines: ["pickled red onions, crema y queso fresco."] },
+      { name: "aguachile “pani puri”", lines: ["white fish, lime, cilantro, cucumber, chile verde. chickpeas for vegetarians."] },
+      { name: "makai esquites", lines: ["sweet corn, mustard seeds, curry leaves, turmeric, ginger, green chili."] },
+      { kind: "course", name: "main" },
+      { name: "pipián verde paneer", lines: ["with paratha tacos, chutney, salsa and pickled red onions."] },
+      { kind: "course", name: "dessert" },
+      { kind: "drink", name: "chai atole", desc: "amaranth drink with masala spices" },
+      { name: "tres leches dosa “crepe” cake", lines: ["pistachio, rose."] }
+    ],
+    notes: "this menu includes fish, dairy, peanuts, pistachio and wheat."
   }
 };
 const menuKey = (s) => `${String(s.month || "").toLowerCase()} ${Number(s.day) || s.day}`;
