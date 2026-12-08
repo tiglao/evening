@@ -182,24 +182,24 @@ const MENUS = {
   "S11": {
     dek: "mexican and indian comfort food · with aly lopez of open hearth gatherings and disha",
     intro: [
-      "aly and disha cook two kitchens into one menu: chaat with tajín, sopes with chole, pani puri with aguachile, atole with chai."
+      "aly and disha cook two kitchens into one menu: chaat with tajín, sopes with sarson ki saag, pani puri with aguachile, atole with chai."
     ],
     items: [
-      { kind: "course", name: "bar snacks and chaat" },
-      { kind: "drink", name: "limbu sarbat y agua de jamaica", desc: "with or without tequila" },
-      { name: "jicama and watermelon", lines: ["tajín and lime, or black salt, chaat masala and roasted cumin."] },
-      { name: "roasted peanuts", lines: ["epazote green chutney, chaat masala."] },
-      { kind: "course", name: "appetizers" },
-      { name: "chole channa sope", lines: ["pickled red onions, crema y queso fresco."] },
-      { name: "aguachile “pani puri”", lines: ["white fish, lime, cilantro, cucumber, chile verde. chickpeas for vegetarians."] },
+      { kind: "course", name: "hors d’oeuvre · bar snacks · chaat" },
+      { kind: "drink", name: "agua de jamaica", desc: "with or without tequila" },
+      { name: "jicama and mango", lines: ["tajín, lime or black salt, chaat masala and roasted cumin."] },
+      { name: "roasted hari dana", lines: ["epazote chutney, chaat masala, peanuts."] },
+      { kind: "course", name: "appetizers · sit down, to share" },
+      { name: "sarson ki saag mushroom sope", lines: ["slow cooked mustard greens, fenugreek and spinach with mushrooms, pickled red onions, crema y queso fresco, salsa roja."] },
+      { name: "aguachile “pani puri”", lines: ["chickpeas, cilantro, cucumbers, chile verde, yogurt, tamarind chutney, pomegranate."] },
       { name: "makai esquites", lines: ["sweet corn, mustard seeds, curry leaves, turmeric, ginger, green chili."] },
       { kind: "course", name: "main" },
-      { name: "pipián verde paneer", lines: ["with paratha tacos, chutney, salsa and pickled red onions."] },
+      { name: "pipián verde paneer with mooli paratha “tacos”", lines: ["roasted pumpkin seeds, fire roasted poblanos, pan fried paneer, with chutney, salsa roja and pickled red onions."] },
       { kind: "course", name: "dessert" },
-      { kind: "drink", name: "chai atole", desc: "amaranth drink with masala spices" },
-      { name: "tres leches dosa “crepe” cake", lines: ["pistachio, rose."] }
+      { name: "amaranth chai atole" },
+      { name: "tres leches millet dosa “crepe” cake", lines: ["pistachio and rose."] }
     ],
-    notes: "this menu includes fish, dairy, peanuts, pistachio and wheat."
+    notes: "this menu includes dairy, peanuts, pistachio and wheat."
   }
 };
 const menuKey = (s) => `${String(s.month || "").toLowerCase()} ${Number(s.day) || s.day}`;
