@@ -468,7 +468,10 @@ function isPast(s) {
   return now >= at(y);
 }
 // seats left, from the sheet's SEATS minus confirmed guests
-const spotsText = (s) => (s.spotsLeft == null || s.status === "cancelled" || s.past ? "" : s.spotsLeft > 0 ? ` · ${s.spotsLeft} of ${s.seats} seats left` : " · full");
+// nights the host has closed by hand: no new yeses online, even if a seat opens up
+const CLOSED_NIGHTS = new Set(["S10"]);
+const isClosed = (s) => !!s && CLOSED_NIGHTS.has(s.id);
+const spotsText = (s) => (s.status === "cancelled" || s.past ? "" : isClosed(s) ? " · full" : s.spotsLeft == null ? "" : s.spotsLeft > 0 ? ` · ${s.spotsLeft} of ${s.seats} seats left` : " · full");
 function renderNights(failed) {
   const list = $("#nights");
   list.innerHTML = "";
@@ -528,8 +531,8 @@ function setNightStatus(row, status) {
   b.textContent = STATUS_LABEL[status] || status;
 }
 // a night is full for this guest when the sheet says so (or no seats are left) and they don't already have a yes in
-const isFullFor = (s, mine) => !!s && !s.past && mine !== "yes" && s.status !== "confirmed" &&
-  (s.status === "full" || (s.spotsLeft != null && s.spotsLeft <= 0));
+const isFullFor = (s, mine) => !!s && !s.past && mine !== "yes" &&
+  (isClosed(s) || (s.status !== "confirmed" && (s.status === "full" || (s.spotsLeft != null && s.spotsLeft <= 0))));
 const payText = (s) => isFullFor(s, app.guest && app.guest.rsvps && app.guest.rsvps[s.id])
   ? "this night is full. mark maybe and we'll write to you if a seat opens."
   : `to hold your seat, send any amount by venmo or cash app with "${s.month} ${s.day} ${firstName(app.guest && app.guest.name)}" in the note, or reply to your reminder email to say you're coming. contributions are welcome and never required; $0 holds a seat the same as any amount.`;
