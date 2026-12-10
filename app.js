@@ -17,7 +17,7 @@
     .profile-form[data-state]   idle | dirty | invalid | saving | saved | error   (#profile-form, #nl-form)
     .night[data-status]         none | maybe | yes | confirmed | full | cancelled | past
                                 (past = the night has happened: greyed out, no rsvp, menu still opens)
-                                (yes = said yes, not confirmed yet; confirmed = yes + a VENMO amount on the sheet)
+                                (confirmed = said yes; venmo is welcome but not needed. yes only shows for a moment before the sheet answers)
     .night[data-state]          idle | saving | saved | error
     #confirm-remove[data-state] idle | removing | error
 */
@@ -446,7 +446,7 @@ const STATUS_LABEL = {
   none: "not answered",
   no: "can't make it",
   maybe: "maybe",
-  yes: "yes · confirm to hold",
+  yes: "yes",
   confirmed: "seat confirmed",
   full: "full",
   cancelled: "night cancelled",
@@ -535,7 +535,7 @@ const isFullFor = (s, mine) => !!s && !s.past && mine !== "yes" &&
   (isClosed(s) || (s.status !== "confirmed" && (s.status === "full" || (s.spotsLeft != null && s.spotsLeft <= 0))));
 const payText = (s) => isFullFor(s, app.guest && app.guest.rsvps && app.guest.rsvps[s.id])
   ? "this night is full. mark maybe and we'll write to you if a seat opens."
-  : `to hold your seat, send any amount by venmo or cash app with "${s.month} ${s.day} ${firstName(app.guest && app.guest.name)}" in the note, or reply to your reminder email to say you're coming. contributions are welcome and never required; $0 holds a seat the same as any amount.`;
+  : `contributions are welcome and never required. to chip in, send any amount by venmo or cash app with "${s.month} ${s.day} ${firstName(app.guest && app.guest.name)}" in the note.`;
 function setRowChoice(row, value) {
   row.dataset.choice = value || "";
   $$("[data-rsvp]", row).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rsvp === value)));
@@ -587,9 +587,9 @@ document.addEventListener("click", async (e) => {
   if (res.status === "ok") {
     app.guest.rsvps[id] = value;
     const s = app.sessions.find((x) => x.id === id);
-    // a confirmed seat only changes when the sheet's VENMO changes; everything else follows the answer
-    if (s && !["confirmed", "cancelled", "full", "past"].includes(s.status)) {
-      s.status = value === "yes" ? "yes" : value === "maybe" ? "maybe" : "no";
+    // a yes is a confirmed seat; the status follows the answer
+    if (s && !["cancelled", "full", "past"].includes(s.status)) {
+      s.status = value === "yes" ? "confirmed" : value === "maybe" ? "maybe" : "no";
       const row = $(`.night[data-session-id="${id}"]`);
       if (row) setNightStatus(row, s.status);
     }
